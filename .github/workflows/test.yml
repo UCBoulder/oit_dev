@@ -9,4 +9,3 @@ jobs:
     secrets:
       phpstan_level: "6"
       ralphie_token: ${{ secrets.RALPHIE_TOKEN }}
-

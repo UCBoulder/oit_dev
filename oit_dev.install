@@ -5,6 +5,8 @@
  * Initiate dev site.
  */
 
+use Drupal\user\UserInterface;
+
 /**
  * Implements hook_install().
  */
@@ -87,7 +89,11 @@ function oit_dev_install() :void {
   $has_dept_id = $account->hasField('field_service_meow_department_id');
   $dept_id = $has_dept_id ? ($account->get('field_service_meow_department_id')->getValue()[0]['value'] ?? NULL) : NULL;
   foreach ($user_list as $user) {
-    $this_user = user_load_by_name($user);
+    $accounts = \Drupal::entityTypeManager()->getStorage('user')->loadByProperties(['name' => $user]);
+    $this_user = reset($accounts);
+    if (!$this_user instanceof UserInterface) {
+      continue;
+    }
     $this_user->set('field_user_name', $user);
     $this_user->set('field_user_department', $dept);
     $this_user->set('field_service_meow_sys_id', $sys_id);
