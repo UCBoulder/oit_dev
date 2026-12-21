@@ -38,20 +38,17 @@ class AddToRobots {
     $disallow_string .= "Disallow: /taxonomy/term/*\n";
     $disallow_string .= "Disallow: /category/*\n";
     $disallow_string .= "Disallow: /node?page=*\n";
-    $disallow_string .= "Disallow: /tutorial/hotmail-configure-outlook-windows?page=2\n";
-    $disallow_string .= "Disallow: /tutorial/hotmail-configure-outlook-windows?page=3\n";
-    $disallow_string .= "Disallow: /it-security/email-phishing/*\n";
     $disallow_string .= "Disallow: /services/search\n";
     $disallow_string .= "Disallow: /tutorial/search\n\n";
 
     $disallow_string .= "# Archived news nodes\n";
     foreach ($news_results as $news_result) {
-      $disallow_string .= "Disallow: /node/$news_result\n";
+      $disallow_string .= "Disallow: /node/$news_result\$\n";
     }
 
     $disallow_string .= "# Service alerts over 2 years old\n";
     foreach ($sa_results as $sa_result) {
-      $disallow_string .= "Disallow: /node/$sa_result\n";
+      $disallow_string .= "Disallow: /node/$sa_result\$\n";
     }
 
     file_put_contents('../robo/assets/robots.append.txt', $disallow_string);
