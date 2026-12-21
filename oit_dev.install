@@ -130,7 +130,7 @@ function oit_dev_install() :void {
     $insert->execute();
   }
 
-  // Pull in archived news to add to add to robots.txt.
+  // Write the OIT rules that are appended to robots.txt.
   \Drupal::service('oit_dev.robots');
 }
 
